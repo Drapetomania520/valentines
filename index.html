@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine 🐧💖</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        font-family: "Comic Sans MS", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #ffd1dc;
+      }
+
+      .container {
+        text-align: center;
+        background: #fff5f7;
+        padding: 45px;
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        max-width: 500px;
+      }
+
+      .penguin {
+        width: 170px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 30px;
+        color: #ff4d88;
+      }
+
+      .buttons {
+        margin-top: 20px;
+      }
+
+      button {
+        padding: 14px 32px;
+        font-size: 20px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+      }
+
+      #yesBtn {
+        background-color: #ff4d88;
+        color: white;
+      }
+
+      #noBtn {
+        background-color: #ffd1dc;
+      }
+
+      #message {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ff2e63;
+        min-height: 40px;
+      }
+
+      .final-screen {
+        position: fixed;
+        inset: 0;
+        background: url("https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif")
+          center/cover;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        font-size: 34px;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="penguin-bg"></div>
+
+    <div class="container" id="mainContent">
+      <img
+        class="penguin"
+        src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+      />
+      <h1>Do you wanna be my Valentine? 🐧💖</h1>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😢</button>
+      </div>
+
+      <p id="message"></p>
+    </div>
+
+    <div class="final-screen" id="finalScreen">
+      <div>
+        Awwww 🥰 I knew you’d accept something like that! 💖🐧<br /><br />
+        Happy Valentine’s!
+      </div>
+    </div>
+
+    <script>
+      let noCount = 0;
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const message = document.getElementById("message");
+      const finalScreen = document.getElementById("finalScreen");
+      const mainContent = document.getElementById("mainContent");
+
+      noBtn.addEventListener("click", () => {
+        noCount++;
+
+        const messages = [
+          "I think you pressed the wrong button 😶",
+          "Hmm... I think you're looking for YES 🤔",
+          "Are you really sure about that? 🥺",
+          "The YES button looks much cuter tho 👀",
+          "Okay that's enough. No more NO 😤",
+        ];
+
+        message.textContent = messages[noCount - 1] || "";
+
+        yesBtn.style.transform = `scale(${1 + noCount * 0.4})`;
+        noBtn.style.transform = `scale(${1 - noCount * 0.15})`;
+
+        if (noCount >= 5) {
+          noBtn.style.display = "none";
+          yesBtn.style.transform = "scale(5)";
+        }
+      });
+
+      yesBtn.addEventListener("click", () => {
+        mainContent.style.display = "none";
+        finalScreen.style.display = "flex";
+      });
+    </script>
+  </body>
+</html>
